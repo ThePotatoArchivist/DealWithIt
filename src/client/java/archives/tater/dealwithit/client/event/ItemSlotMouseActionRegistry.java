@@ -1,44 +1,43 @@
 package archives.tater.dealwithit.client.event;
 
+import archives.tater.dealwithit.client.CompoundItemSlotMouseAction;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ItemSlotMouseAction;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 
+import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 public class ItemSlotMouseActionRegistry {
 
-    private static final List<Factory<AbstractContainerScreen<?>>> REGISTERED_FACTORIES = new ArrayList<>();
+    private static final List<Factory> REGISTERED_FACTORIES = new ArrayList<>();
 
-    public static void register(Factory<AbstractContainerScreen<?>> factory) {
+    public static void register(Factory factory) {
         REGISTERED_FACTORIES.add(factory);
     }
 
-    public static void register(Function<Minecraft, @Nullable ItemSlotMouseAction> factory) {
-        register((_, minecraft) -> factory.apply(minecraft));
-    }
-
-    @SuppressWarnings("unchecked")
-    public static <T extends AbstractContainerScreen<?>> void registerForScreen(Class<T> screenClass, Factory<T> factory) {
-        register((screen, minecraft) -> screenClass.isInstance(screen) ? factory.create((T) screen, minecraft) : null);
-    }
-
     @ApiStatus.Internal
-    public static void registerActions(AbstractContainerScreen<?> screen, Minecraft minecraft, Consumer<ItemSlotMouseAction> register) {
+    public static ItemSlotMouseAction wrapAction(Minecraft minecraft, ItemSlotMouseAction original) {
+        var builder = ImmutableList.<ItemSlotMouseAction>builder();
+        if (original instanceof CompoundItemSlotMouseAction compoundAction)
+            builder.addAll(compoundAction.actions);
+        else
+            builder.add(original);
+
         for (var factory : REGISTERED_FACTORIES) {
-            var action = factory.create(screen, minecraft);
-            if (action != null) register.accept(action);
+            var action = factory.create(minecraft);
+            if (action != null) builder.add(action);
         }
+
+        return new CompoundItemSlotMouseAction(builder);
     }
 
     @FunctionalInterface
-    public interface Factory<T extends AbstractContainerScreen<?>> {
-        @Nullable ItemSlotMouseAction create(T screen, Minecraft minecraft);
+    public interface Factory {
+        @Nullable ItemSlotMouseAction create(Minecraft minecraft);
     }
 }

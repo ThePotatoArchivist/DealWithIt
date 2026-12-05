@@ -1,12 +1,14 @@
 package archives.tater.dealwithit.client;
 
 import archives.tater.dealwithit.client.datagen.*;
+import archives.tater.dealwithit.registry.DealWithItBlockSounds;
 import archives.tater.dealwithit.registry.DealWithItDataPacks;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 
 public class DealWithItDataGenerator implements DataGeneratorEntrypoint {
@@ -18,6 +20,7 @@ public class DealWithItDataGenerator implements DataGeneratorEntrypoint {
 		DeckProviders.PlayingCards.COLORED.buildRegistry(registryBuilder);
 		DeckProviders.PlayingCards.COLORED_JOKERS.buildRegistry(registryBuilder);
 		DeckProviders.UNO.buildRegistry(registryBuilder);
+		registryBuilder.add(Registries.BLOCK_SOUND_SET, DealWithItBlockSounds::bootstrap);
 	}
 
 	private static FabricDataGenerator.Pack createPack(FabricDataGenerator fabricDataGenerator, Identifier id) {
@@ -48,6 +51,7 @@ public class DealWithItDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModAtlasProvider::new);
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModSoundsProvider::new);
+		pack.addProvider(ModBlockSoundsProvider::new);
 		pack.addProvider(ModLanguageProvider::new);
 
 		createDeckPack(fabricDataGenerator, DealWithItDataPacks.PLAYING_CARDS, DeckProviders.PlayingCards.PLAYING_CARDS);

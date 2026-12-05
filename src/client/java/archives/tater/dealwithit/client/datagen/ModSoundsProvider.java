@@ -23,25 +23,25 @@ public class ModSoundsProvider extends FabricSoundsProvider {
         exporter.add(DealWithItSounds.CARD_STACK_SHUFFLE, SoundTypeBuilder.of(DealWithItSounds.CARD_STACK_SHUFFLE)
                 .sound(ofFile(DealWithIt.id("shuffle")), 2)
         );
-        exporter.add(DealWithItSounds.CARD_STACK_BREAK, SoundTypeBuilder.of()
+        exporter.add(DealWithItSounds.CARD_STACK.breakSound().orElseThrow(), SoundTypeBuilder.of()
                 .sound(ofFile(DealWithIt.id("break")), 3)
                 .subtitle("subtitles.block.generic.break")
         );
-        exporter.add(DealWithItSounds.CARD_STACK_PLACE, SoundTypeBuilder.of(DealWithItSounds.CARD_STACK_PLACE)
+        exporter.add(DealWithItSounds.CARD_STACK.placeSound().orElseThrow(), SoundTypeBuilder.of(DealWithItSounds.CARD_STACK.placeSound().orElseThrow().value())
                 .sound(ofFile(DealWithIt.id("place")), 8)
         );
         exporter.add(DealWithItSounds.CARD_STACK_PICKUP, SoundTypeBuilder.of(DealWithItSounds.CARD_STACK_PICKUP)
                 .sound(ofFile(DealWithIt.id("pickup")), 5)
         );
-        exporter.add(DealWithItSounds.CARD_STACK_HIT, SoundTypeBuilder.of()
+        exporter.add(DealWithItSounds.CARD_STACK.hitSound().orElseThrow(), SoundTypeBuilder.of()
                 .sound(ofFile(DealWithIt.id("hit")), 8)
                 .subtitle("subtitles.block.generic.hit")
         );
-        exporter.add(DealWithItSounds.CARD_STACK_STEP, SoundTypeBuilder.of()
+        exporter.add(DealWithItSounds.CARD_STACK.stepSound().orElseThrow(), SoundTypeBuilder.of()
                 .sound(ofFile(DealWithIt.id("hit")), 8)
                 .subtitle("subtitles.block.generic.step")
         );
-        exporter.add(DealWithItSounds.CARD_STACK_FALL, SoundTypeBuilder.of()
+        exporter.add(DealWithItSounds.CARD_STACK.fallSound().orElseThrow(), SoundTypeBuilder.of()
                 .sound(ofFile(DealWithIt.id("place")), 8)
                 .subtitle("subtitles.block.generic.fall")
         );

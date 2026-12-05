@@ -42,7 +42,7 @@ import java.util.List;
 
 import static archives.tater.dealwithit.Util.toShuffledList;
 import static java.lang.Math.ceilDiv;
-import static net.minecraft.util.Mth.clamp;
+import static java.lang.Math.clamp;
 
 public class CardStackBlock extends BaseEntityBlock {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 16);

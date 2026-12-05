@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "NativeImageAccessor",
-    "ShapedRecipeBuilderAccessor",
-    "SpriteSourcesAccessor"
+    "ShapedRecipeBuilderAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -14,6 +13,9 @@
     "requireAnnotations": true
   },
   "mixins": [
-    "AbstractContainerScreenMixin"
-  ]
+    "SlotWidgetMixin"
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
 }

@@ -9,7 +9,7 @@ import archives.tater.dealwithit.registry.DealWithItBlockEntities;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.ProblemReporter;
@@ -119,11 +119,13 @@ public class CardStackBlockEntity extends BlockEntity {
         input.read("cards", CARDS_CODEC).ifPresent(cards::addAll);
     }
 
+    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public CompoundTag getUpdateTag(final HolderLookup.Provider registries) {
+    @Override
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         try (var reporter = new ProblemReporter.ScopedCollector(problemPath(), DealWithIt.LOGGER)) {
             var output = TagValueOutput.createWithContext(reporter, registries);
             saveAdditional(output);

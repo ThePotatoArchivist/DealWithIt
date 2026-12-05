@@ -24,7 +24,7 @@ public abstract class EntityMixin {
             method = "checkFallDamage",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;fallOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;D)V")
     )
-    private void tryPlaceCardStack(double ya, boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci) {
+    private void tryPlaceCardStack(boolean onGround, BlockState onState, BlockPos pos, CallbackInfo ci) {
         if (!level().isClientSide() && (Object) this instanceof ItemEntity itemEntity)
             CardStackBlock.placeDroppedStack(itemEntity);
     }

@@ -1,0 +1,7 @@
+{
+  "break_sound": "dealwithit:block.card_stack.break",
+  "fall_sound": "dealwithit:block.card_stack.fall",
+  "hit_sound": "dealwithit:block.card_stack.hit",
+  "place_sound": "dealwithit:block.card_stack.place",
+  "step_sound": "dealwithit:block.card_stack.step"
+}
